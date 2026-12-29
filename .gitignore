@@ -1,0 +1,8 @@
+*
+!.gitignore
+!README.md
+!requirements.txt
+!*.py
+!scripts/
+!scripts/*.sh
+!example.tsv

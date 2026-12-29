@@ -1,0 +1,6 @@
+biopython==1.85
+mmap_ninja==0.7.4
+numpy==2.2.3
+pandas==2.2.3
+pysam==0.23.0
+scipy==1.15.2
