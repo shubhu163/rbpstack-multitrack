@@ -56,10 +56,11 @@ inputs are not bundled; the completed quantitative maps are.
 
 ## Models and Results
 
-The pinned RiNALMo snapshot is fully local. The available checkpoints referenced
-by saved multitrack scripts, plus available pretraining starting points, are
-under `model_weights/` using their original names. A few old references are
-missing or malformed; they are recorded rather than silently replaced.
+The pinned RiNALMo snapshot is fully local. Only the two primary fine-tuned
+checkpoints listed below remain in `model_weights/`, using their original
+names. The other 17 historical checkpoint copies were removed from this bundle
+at the user's request. Originals remain in the source project. Missing,
+malformed, and deliberately excluded references are recorded in the audit.
 
 The primary validation checkpoints are:
 
@@ -69,6 +70,11 @@ The primary validation checkpoints are:
 These names are taken from existing comparison/evaluation commands, not newly
 selected by comparing test scores. Historical checkpoints do not contain a
 complete saved model config; portable configs must match their architecture.
+
+See `CHECKPOINT_SELECTION.md` for script-by-script evidence and the important
+exception: HepG2 gradient, per-RBP evaluation and Reformer comparison commands
+use the different `ft-newdata-run-3-40-0.5136.ckpt` checkpoint. Those analyses
+cannot be claimed as exactly reproducible from the two-checkpoint bundle.
 
 `results/source_results/` preserves the multitrack result tree. It contains
 older comparison/control analyses as well as current fine-tuning results;

@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--source-root", type=Path, required=True)
     ap.add_argument("--collect", action="store_true")
     ap.add_argument("--all-historical-datasets", action="store_true", help="Opt in to otherwise excluded historical/control maps")
+    ap.add_argument("--all-historical-checkpoints", action="store_true", help="Opt in to otherwise excluded historical weights")
     args = ap.parse_args()
     source = args.source_root.resolve()
     project = source / "rbp_project/multitrack"
@@ -63,12 +64,20 @@ def main():
     # Keep pretraining starting points, not every intermediate fine-tuning epoch.
     for path in (legacy / "pretraining_checkpoints").glob("*.ckpt"):
         selected.setdefault(path.name, path)
+    historical_checkpoints = sorted(selected)
+    primary = {
+        "hf-rinalmo-hybrid-K562-4500-ft-newdata-run-2-3-0.5549.ckpt",
+        "hf-rinalmo-hybrid-HepG2-4500-ft-3-newdata-36-0.5183.ckpt",
+    }
+    if not args.all_historical_checkpoints:
+        selected = {name: path for name, path in selected.items() if name in primary}
     maps_root = source / "pipeline/rbp_memory_maps"
     map_names = sorted(set(re.findall(r"rbp_mmaps_[A-Za-z0-9_.=+-]+", text)))
     maps = [maps_root / name for name in map_names if (maps_root / name).is_dir()
             and (args.all_historical_datasets or name == "rbp_mmaps_lncrna_finetune_seed=42")]
     report = {"source_root": str(source), "selected_checkpoint_sources": {k: str(v) for k,v in selected.items()},
               "checkpoint_bytes": sum(p.stat().st_size for p in selected.values()),
+              "historical_checkpoint_references_not_bundled": [n for n in historical_checkpoints if n not in selected],
               "unavailable_checkpoint_references": [n for n in checkpoint_names if n.startswith("hf-") and n not in available],
               "placeholder_checkpoint_references": [n for n in checkpoint_names if not n.startswith("hf-") and n not in available],
               "selected_mmap_directories": [p.name for p in maps],

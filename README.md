@@ -19,7 +19,7 @@ transcript-RBP example; it does not treat these targets as binary labels.
 - `data/vocabs/`: the original model RBP vocabularies, preserved independently.
 - `data/clustering/`: available 80% and 90% identity clustering TSVs.
 - `models/rinalmo-giga/`: pinned pretrained model and tokenizer, local only.
-- `model_weights/`: available referenced training/fine-tuning checkpoints, local only.
+- `model_weights/`: only the two primary fine-tuned checkpoints, local only.
 - `baselines/reformer/`: Reformer source, prepared HDF5 inputs, models, and comparison outputs.
 - `results/`: saved figures/tables/caches with separate source and legacy output trees.
 - `reproduction/`: preserved related preprocessing and older model source.
