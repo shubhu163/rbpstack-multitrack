@@ -15,7 +15,7 @@ transcript-RBP example; it does not treat these targets as binary labels.
 - `scripts/`: training/testing wrappers and original evaluation/plotting scripts.
 - `scripts/setup/`: snapshot download, path preparation, collection, validation, inventory.
 - `data/assets/`: Gencode v45 FASTA, TPM tables, and eCLIP peak tables.
-- `data/memory_maps/`: only the primary lncRNA fine-tuning maps for K562/HepG2, including split indexes.
+- `data/memory_maps/`: the four used mRNA/lncRNA pretraining/fine-tuning datasets for both cell lines, with split indexes.
 - `data/vocabs/`: the original model RBP vocabularies, preserved independently.
 - `data/clustering/`: available 80% and 90% identity clustering TSVs.
 - `models/rinalmo-giga/`: pinned pretrained model and tokenizer, local only.
@@ -72,8 +72,9 @@ The default dataset is `rbp_mmaps_lncrna_finetune_seed=42`. These are portable
 starting configurations, not a claim that all historical runs used identical
 optimizer settings. Saved original configs are under `docs/provenance/`.
 
-Historical pretraining, alternate-split and control maps are deliberately not
-bundled. Only the primary fine-tuning dataset is included.
+The four original seed-42 mRNA/lncRNA training datasets are bundled.
+Alternate-split and control maps are deliberately excluded. Only the two
+primary final lncRNA model checkpoints are included, as requested.
 
 To test the checkpoint referenced by the primary K562 comparison scripts:
 

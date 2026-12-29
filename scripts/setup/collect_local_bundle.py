@@ -73,8 +73,12 @@ def main():
         selected = {name: path for name, path in selected.items() if name in primary}
     maps_root = source / "pipeline/rbp_memory_maps"
     map_names = sorted(set(re.findall(r"rbp_mmaps_[A-Za-z0-9_.=+-]+", text)))
+    used_datasets = {
+        "rbp_mmaps_mrna_pretrain_seed=42", "rbp_mmaps_mrna_finetune_seed=42",
+        "rbp_mmaps_lncrna_pretrain_seed=42", "rbp_mmaps_lncrna_finetune_seed=42",
+    }
     maps = [maps_root / name for name in map_names if (maps_root / name).is_dir()
-            and (args.all_historical_datasets or name == "rbp_mmaps_lncrna_finetune_seed=42")]
+            and (args.all_historical_datasets or name in used_datasets)]
     report = {"source_root": str(source), "selected_checkpoint_sources": {k: str(v) for k,v in selected.items()},
               "checkpoint_bytes": sum(p.stat().st_size for p in selected.values()),
               "historical_checkpoint_references_not_bundled": [n for n in historical_checkpoints if n not in selected],

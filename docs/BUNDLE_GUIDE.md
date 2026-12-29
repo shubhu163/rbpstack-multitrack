@@ -22,15 +22,23 @@ both eCLIP-derived transcript peak tables. Each cell-line memory-map directory
 contains `data.ninja` and its companion metadata/offset arrays, split-index
 CSVs, and available vocab files. Preserve these directories as units.
 
-Only `rbp_mmaps_lncrna_finetune_seed=42` is included, with both K562 and HepG2
-train/validation/test indexes. The other seven historical/control variants
-were removed from this bundle at the user's request; originals remain intact.
-The default portable configs point to these primary fine-tuning maps. RBP vocabulary
+The latest bundle includes the four datasets confirmed by saved training configs:
+
+- `rbp_mmaps_mrna_pretrain_seed=42`
+- `rbp_mmaps_mrna_finetune_seed=42`
+- `rbp_mmaps_lncrna_pretrain_seed=42`
+- `rbp_mmaps_lncrna_finetune_seed=42`
+
+Each has K562 and HepG2 train/validation/test indexes. Alternate split and
+control variants remain excluded. See `TRAINING_DATA_SCOPE.md` for exact
+saved-config evidence. The final retained checkpoints follow the lncRNA
+training chain; the mRNA experiment is a separate branch, not an inferred
+pretraining stage of those checkpoints. The default portable configs point
+to the primary lncRNA fine-tuning maps. RBP vocabulary
 ordering is loaded explicitly; it must not be reconstructed arbitrarily when
 using a trained multi-output head. The original pretraining vocabulary files
 are preserved in `data/vocabs/`; their original mRNA/lncRNA versions were
-compared and have identical order for each cell line. The pretraining maps
-themselves are not bundled.
+compared and have identical order for each cell line.
 
 The original model represents each sample as a transcript-RBP pair plus a
 quantitative nucleotide track. Index columns include `TranscriptID`, `Position`,

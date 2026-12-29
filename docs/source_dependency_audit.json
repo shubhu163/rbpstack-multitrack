@@ -39,14 +39,14 @@
     "your_hepg2_multitrack.ckpt"
   ],
   "selected_mmap_directories": [
-    "rbp_mmaps_lncrna_finetune_seed=42"
+    "rbp_mmaps_lncrna_finetune_seed=42",
+    "rbp_mmaps_lncrna_pretrain_seed=42",
+    "rbp_mmaps_mrna_finetune_seed=42",
+    "rbp_mmaps_mrna_pretrain_seed=42"
   ],
   "historical_mmap_references_not_bundled": [
     "rbp_mmaps_lncrna_finetune_mmseq_0.8_positivies",
     "rbp_mmaps_lncrna_finetune_seed=42_v2",
-    "rbp_mmaps_lncrna_pretrain_seed=42",
-    "rbp_mmaps_mrna_finetune_seed=42",
-    "rbp_mmaps_mrna_pretrain_seed=42",
     "rbp_mmaps_peaks_lncrna_control",
     "rbp_mmaps_test_less_binding_data"
   ],

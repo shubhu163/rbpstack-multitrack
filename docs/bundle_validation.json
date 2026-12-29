@@ -15,6 +15,54 @@
         "val": 3066,
         "test": 1785
       }
+    },
+    "rbp_mmaps_lncrna_pretrain_seed=42/K562": {
+      "tracks": 221964,
+      "splits": {
+        "train": 154658,
+        "val": 44576,
+        "test": 22730
+      }
+    },
+    "rbp_mmaps_lncrna_pretrain_seed=42/HepG2": {
+      "tracks": 138439,
+      "splits": {
+        "train": 96176,
+        "val": 27688,
+        "test": 14575
+      }
+    },
+    "rbp_mmaps_mrna_finetune_seed=42/K562": {
+      "tracks": 60394,
+      "splits": {
+        "train": 42856,
+        "val": 11917,
+        "test": 5621
+      }
+    },
+    "rbp_mmaps_mrna_finetune_seed=42/HepG2": {
+      "tracks": 30347,
+      "splits": {
+        "train": 20682,
+        "val": 6257,
+        "test": 3408
+      }
+    },
+    "rbp_mmaps_mrna_pretrain_seed=42/K562": {
+      "tracks": 92428,
+      "splits": {
+        "train": 64311,
+        "val": 18864,
+        "test": 9253
+      }
+    },
+    "rbp_mmaps_mrna_pretrain_seed=42/HepG2": {
+      "tracks": 58454,
+      "splits": {
+        "train": 40622,
+        "val": 12200,
+        "test": 5632
+      }
     }
   },
   "primary_models": {
@@ -54,5 +102,5 @@
     }
   },
   "errors": [],
-  "bundle_scope": "Only primary fine-tuning maps retained; prior strict-load/forward results preserved for the unchanged models and maps."
+  "checkpoint_testing_requested": true
 }
