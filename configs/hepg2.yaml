@@ -1,0 +1,7 @@
+defaults:
+  - base
+  - _self_
+data:
+  cell_line: HepG2
+model:
+  num_rbps: 104

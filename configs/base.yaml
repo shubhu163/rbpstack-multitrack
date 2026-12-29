@@ -1,0 +1,71 @@
+data:
+  cell_line: ???
+  dataset: '${oc.env:RBPTRACK_DATASET,"rbp_mmaps_lncrna_finetune_seed=42"}'
+  fasta_file: ${oc.env:RBPTRACK_FASTA,data/assets/gencode.v45.transcripts.fa}
+  mmap_file: data/memory_maps/${data.dataset}/${data.cell_line}
+  tpm_file: data/assets/${data.cell_line}_avg_tpm.tsv
+  structure_file: null
+  rbp_vocab_path: data/memory_maps/rbp_mmaps_lncrna_pretrain_seed=42/${data.cell_line}/${data.cell_line}_rbp_vocab.txt
+  batch_size: 32
+  max_len: 4500
+  max_tokens: 50000
+  num_tracks: 1
+  tpm_dim: 4
+  use_tpm: true
+  num_workers: 4
+  add_tpm_token: false
+  windows_train: false
+  window_len: 256
+  top_k_windows: 5
+  window_stride: 50
+  backend: rinalmo
+  model_id: ${oc.env:RBPTRACK_RINALMO_SNAPSHOT,models/rinalmo-giga}
+  cache_dir: models/huggingface
+  add_special_tokens: true
+model:
+  backend: ${data.backend}
+  model_id: ${data.model_id}
+  cache_dir: ${data.cache_dir}
+  freeze_backbone: true
+  add_tpm_token: ${data.add_tpm_token}
+  tpm_dim: ${data.tpm_dim}
+  peaks_file: data/assets/${data.cell_line}_peaks_list_ENCORE.txt
+  embedding_dim: 512
+  learning_rate: 0.0005
+  weight_decay: 0.1
+  num_rbps: ???
+  use_tpm: ${data.use_tpm}
+  loss_type: borzoi
+  rbp_vocab_path: ${data.rbp_vocab_path}
+  hybrid_params:
+    n_bytenet_layers: 7
+    n_transformer_layers: 1
+    nhead: 8
+    dropout: 0.3
+    downsample_dim: 512
+train:
+  seed: 42
+  early_stopping_patience: 10
+  checkpoint_dir: checkpoints/${data.cell_line}
+  save_top_k: 3
+trainer:
+  max_epochs: 50
+  devices: 1
+  precision: bf16-mixed
+  accelerator: auto
+  gradient_clip_val: 1.0
+  log_every_n_steps: 50
+  enable_progress_bar: true
+  limit_train_batches: 0.9
+wandb:
+  enabled: false
+  project_name: rbp-multitrack
+  run_name: rinalmo-${data.cell_line}-${data.dataset}
+  log_dir: logs
+run:
+  test_only: false
+checkpoint_path: ${oc.env:RBPTRACK_CHECKPOINT,null}
+hydra:
+  run:
+    dir: .
+  output_subdir: null

@@ -1,0 +1,7 @@
+defaults:
+  - base
+  - _self_
+data:
+  cell_line: K562
+model:
+  num_rbps: 138

@@ -1,0 +1,4 @@
+# Hydra default. Historical argparse scripts should use configs/resolved/*.yaml.
+defaults:
+  - k562
+  - _self_

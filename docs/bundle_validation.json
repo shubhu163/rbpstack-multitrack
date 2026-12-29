@@ -1,0 +1,169 @@
+{
+  "datasets": {
+    "rbp_mmaps_lncrna_finetune_mmseq_0.8_positivies/K562": {
+      "tracks": 37457,
+      "splits": {
+        "train": 29234,
+        "val": 3977,
+        "test": 4246
+      }
+    },
+    "rbp_mmaps_lncrna_finetune_mmseq_0.8_positivies/HepG2": {
+      "tracks": 28397,
+      "splits": {
+        "train": 22649,
+        "val": 2737,
+        "test": 3011
+      }
+    },
+    "rbp_mmaps_lncrna_finetune_seed=42/K562": {
+      "tracks": 24067,
+      "splits": {
+        "train": 16226,
+        "val": 5012,
+        "test": 2531
+      }
+    },
+    "rbp_mmaps_lncrna_finetune_seed=42/HepG2": {
+      "tracks": 16527,
+      "splits": {
+        "train": 11615,
+        "val": 3066,
+        "test": 1785
+      }
+    },
+    "rbp_mmaps_lncrna_finetune_seed=42_v2/K562": {
+      "tracks": 28423,
+      "splits": {
+        "train": 18209,
+        "val": 8984,
+        "test": 1230
+      }
+    },
+    "rbp_mmaps_lncrna_finetune_seed=42_v2/HepG2": {
+      "tracks": 12047,
+      "splits": {
+        "train": 8106,
+        "val": 2784,
+        "test": 1100
+      }
+    },
+    "rbp_mmaps_lncrna_pretrain_seed=42/K562": {
+      "tracks": 221964,
+      "splits": {
+        "train": 154658,
+        "val": 44576,
+        "test": 22730
+      }
+    },
+    "rbp_mmaps_lncrna_pretrain_seed=42/HepG2": {
+      "tracks": 138439,
+      "splits": {
+        "train": 96176,
+        "val": 27688,
+        "test": 14575
+      }
+    },
+    "rbp_mmaps_mrna_finetune_seed=42/K562": {
+      "tracks": 60394,
+      "splits": {
+        "train": 42856,
+        "val": 11917,
+        "test": 5621
+      }
+    },
+    "rbp_mmaps_mrna_finetune_seed=42/HepG2": {
+      "tracks": 30347,
+      "splits": {
+        "train": 20682,
+        "val": 6257,
+        "test": 3408
+      }
+    },
+    "rbp_mmaps_mrna_pretrain_seed=42/K562": {
+      "tracks": 92428,
+      "splits": {
+        "train": 64311,
+        "val": 18864,
+        "test": 9253
+      }
+    },
+    "rbp_mmaps_mrna_pretrain_seed=42/HepG2": {
+      "tracks": 58454,
+      "splits": {
+        "train": 40622,
+        "val": 12200,
+        "test": 5632
+      }
+    },
+    "rbp_mmaps_peaks_lncrna_control/K562": {
+      "tracks": 10856,
+      "splits": {
+        "train": 7544,
+        "val": 2081,
+        "test": 1231
+      }
+    },
+    "rbp_mmaps_peaks_lncrna_control/HepG2": {
+      "tracks": 8013,
+      "splits": {
+        "train": 5745,
+        "val": 1577,
+        "test": 691
+      }
+    },
+    "rbp_mmaps_test_less_binding_data/K562": {
+      "tracks": 69500,
+      "splits": {
+        "train": 55648,
+        "val": 6760,
+        "test": 7092
+      }
+    },
+    "rbp_mmaps_test_less_binding_data/HepG2": {
+      "tracks": 52500,
+      "splits": {
+        "train": 42070,
+        "val": 5147,
+        "test": 5283
+      }
+    }
+  },
+  "primary_models": {
+    "K562": {
+      "checkpoint": "hf-rinalmo-hybrid-K562-4500-ft-newdata-run-2-3-0.5549.ckpt",
+      "num_rbps": 138,
+      "strict_load": "passed",
+      "real_sample_forward": "passed",
+      "prediction_shape": [
+        1,
+        64,
+        138
+      ],
+      "target_shape": [
+        1,
+        1,
+        64
+      ],
+      "transcript_id": "ENST00000545920.2"
+    },
+    "HepG2": {
+      "checkpoint": "hf-rinalmo-hybrid-HepG2-4500-ft-3-newdata-36-0.5183.ckpt",
+      "num_rbps": 104,
+      "strict_load": "passed",
+      "real_sample_forward": "passed",
+      "prediction_shape": [
+        1,
+        64,
+        104
+      ],
+      "target_shape": [
+        1,
+        1,
+        64
+      ],
+      "transcript_id": "ENST00000443662.2"
+    }
+  },
+  "errors": []
+}
