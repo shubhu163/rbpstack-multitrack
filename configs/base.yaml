@@ -5,7 +5,7 @@ data:
   mmap_file: data/memory_maps/${data.dataset}/${data.cell_line}
   tpm_file: data/assets/${data.cell_line}_avg_tpm.tsv
   structure_file: null
-  rbp_vocab_path: data/memory_maps/rbp_mmaps_lncrna_pretrain_seed=42/${data.cell_line}/${data.cell_line}_rbp_vocab.txt
+  rbp_vocab_path: data/vocabs/${data.cell_line}_rbp_vocab.txt
   batch_size: 32
   max_len: 4500
   max_tokens: 50000

@@ -43,6 +43,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--source-root", type=Path, required=True)
     ap.add_argument("--collect", action="store_true")
+    ap.add_argument("--all-historical-datasets", action="store_true", help="Opt in to otherwise excluded historical/control maps")
     args = ap.parse_args()
     source = args.source_root.resolve()
     project = source / "rbp_project/multitrack"
@@ -64,12 +65,14 @@ def main():
         selected.setdefault(path.name, path)
     maps_root = source / "pipeline/rbp_memory_maps"
     map_names = sorted(set(re.findall(r"rbp_mmaps_[A-Za-z0-9_.=+-]+", text)))
-    maps = [maps_root / name for name in map_names if (maps_root / name).is_dir()]
+    maps = [maps_root / name for name in map_names if (maps_root / name).is_dir()
+            and (args.all_historical_datasets or name == "rbp_mmaps_lncrna_finetune_seed=42")]
     report = {"source_root": str(source), "selected_checkpoint_sources": {k: str(v) for k,v in selected.items()},
               "checkpoint_bytes": sum(p.stat().st_size for p in selected.values()),
               "unavailable_checkpoint_references": [n for n in checkpoint_names if n.startswith("hf-") and n not in available],
               "placeholder_checkpoint_references": [n for n in checkpoint_names if not n.startswith("hf-") and n not in available],
               "selected_mmap_directories": [p.name for p in maps],
+              "historical_mmap_references_not_bundled": [n for n in map_names if (maps_root / n).is_dir() and n not in {p.name for p in maps}],
               "unavailable_mmap_references": [n for n in map_names if not (maps_root / n).is_dir()]}
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs/source_dependency_audit.json").write_text(json.dumps(report, indent=2) + "\n")
@@ -96,6 +99,9 @@ def main():
                 copy_file(child, ROOT / "data/memory_maps" / path.name / child.name)
     for filename in ["gencode.v45.transcripts.fa", "K562_avg_tpm.tsv", "HepG2_avg_tpm.tsv", "K562_peaks_list_ENCORE.txt", "HepG2_peaks_list_ENCORE.txt"]:
         copy_file(source / "pipeline/assets" / filename, ROOT / "data/assets" / filename)
+    for cell in ["K562", "HepG2"]:
+        vocab = maps_root / "rbp_mmaps_lncrna_pretrain_seed=42" / cell / f"{cell}_rbp_vocab.txt"
+        copy_file(vocab, ROOT / "data/vocabs" / vocab.name)
     for name, path in selected.items():
         copy_file(path, ROOT / "model_weights" / name)
     snapshot = source.parent / "huggingface/models--multimolecule--rinalmo-giga/snapshots/8df4cd32d1527aa4556dca121f17ad9df8256084"
